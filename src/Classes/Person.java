@@ -1,4 +1,4 @@
-package models;
+package Classes;
 
 public class Person {
 
