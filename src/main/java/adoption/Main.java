@@ -112,7 +112,7 @@ public class Main {
             System.out.println("No adopters have registered yet.");
             return;
         }
-        CENTER.getAdopters().forEach(adopter -> System.out.println(adopter));
+        CENTER.getAdopters().forEach(System.out::println);
     }
 
     private static void matchPets() throws InvalidInputException {
