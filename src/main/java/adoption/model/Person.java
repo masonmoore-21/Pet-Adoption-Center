@@ -1,4 +1,4 @@
-package classes;
+package adoption.model;
 
 public class Person {
 
