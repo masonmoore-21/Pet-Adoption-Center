@@ -102,4 +102,47 @@ class PetTest {
         dog.markAdopted();
         assertFalse(dog.isAvailable());
     }
+
+    @Test
+    void newPetStartsAvailable() {
+        Dog dog = newDog();
+        assertEquals(AdoptionStatus.AVAILABLE, dog.getAdoptionStatus());
+        assertTrue(dog.isAvailable());
+    }
+
+    @Test
+    void pendingPetIsNotAvailable() {
+        Dog dog = newDog();
+        dog.markPending();
+        assertEquals(AdoptionStatus.PENDING, dog.getAdoptionStatus());
+        assertFalse(dog.isAvailable());
+    }
+
+    @Test
+    void cannotMarkPendingTwice() {
+        Dog dog = newDog();
+        dog.markPending();
+        assertThrows(IllegalStateException.class, dog::markPending);
+    }
+
+    @Test
+    void rejectedApplicationReturnsPetToAvailable() {
+        Dog dog = newDog();
+        dog.markPending();
+        dog.markAvailable();
+        assertTrue(dog.isAvailable());
+    }
+
+    @Test
+    void adoptedPetCannotBecomeAvailableAgain() {
+        Dog dog = newDog();
+        dog.markAdopted();
+        assertEquals(AdoptionStatus.ADOPTED, dog.getAdoptionStatus());
+        assertThrows(IllegalStateException.class, dog::markAvailable);
+    }
+
+    @Test
+    void summaryShowsStatus() {
+        assertTrue(newCat().getSummary().contains("Status: AVAILABLE"));
+    }
 }

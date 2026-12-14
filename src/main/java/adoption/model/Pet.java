@@ -21,7 +21,7 @@ public abstract class Pet implements Adoptable {
     private final String size;
     private final EnergyLevel energyLevel;
     private final String careInstructions;
-    private boolean available = true;
+    private AdoptionStatus status = AdoptionStatus.AVAILABLE;
 
     // Optional details with safe defaults. They keep the original constructor
     // unchanged and are validated through their setters.
@@ -89,9 +89,36 @@ public abstract class Pet implements Adoptable {
 
     // ----- Adoptable -----
 
-    @Override public boolean isAvailable() { return available; }
+    @Override public boolean isAvailable() { return status == AdoptionStatus.AVAILABLE; }
 
-    @Override public void markAdopted() { available = false; }
+    @Override public void markAdopted() { status = AdoptionStatus.ADOPTED; }
+
+    /** @return where this pet is in the adoption process */
+    public AdoptionStatus getAdoptionStatus() { return status; }
+
+    /**
+     * Marks the pet as having a pending application.
+     *
+     * @throws IllegalStateException if the pet is not currently available
+     */
+    public void markPending() {
+        if (status != AdoptionStatus.AVAILABLE) {
+            throw new IllegalStateException(name + " is not available for a new application.");
+        }
+        status = AdoptionStatus.PENDING;
+    }
+
+    /**
+     * Returns a pending pet to available, for example after a rejected application.
+     *
+     * @throws IllegalStateException if the pet has already been adopted
+     */
+    public void markAvailable() {
+        if (status == AdoptionStatus.ADOPTED) {
+            throw new IllegalStateException(name + " has already been adopted.");
+        }
+        status = AdoptionStatus.AVAILABLE;
+    }
 
     // ----- Species-specific behavior -----
 
@@ -103,7 +130,7 @@ public abstract class Pet implements Adoptable {
         String summary = getSpecies() + " | ID: " + id + " | Name: " + name +
                 " | Size: " + size + " | Energy: " + energyLevel +
                 " | Days at center: " + getDaysAtCenter() +
-                " | Available: " + available + " | Care: " + careInstructions +
+                " | Available: " + isAvailable() + " | Status: " + status + " | Care: " + careInstructions +
                 " | Breed: " + breed;
         if (ageYears != UNKNOWN_AGE) {
             summary += " | Age: " + ageYears;
