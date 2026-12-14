@@ -1,7 +1,7 @@
 package adoption.service;
 
 // ==========================================
-// Eithan Shay's Part - Pet search functionality
+// Pet search functionality
 // ==========================================
 
 import adoption.model.Pet;

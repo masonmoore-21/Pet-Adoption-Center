@@ -1,7 +1,7 @@
 package adoption.service;
 
 // ==========================================
-// Eithan Shay's Part - Input validation and sanitization
+// Input validation and sanitization
 // ==========================================
 
 import adoption.exceptions.InvalidInputException;

@@ -1,7 +1,7 @@
 package adoption.service;
 
 // ==========================================
-// Eithan Shay's Part - Adopter preference matching
+// Adopter preference matching
 // ==========================================
 
 import adoption.model.Adopter;

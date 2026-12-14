@@ -1,7 +1,7 @@
 package adoption;
 
 // ==========================================
-// Eithan Shay's Part - System tests
+// System tests
 // ==========================================
 
 import adoption.exceptions.InvalidInputException;

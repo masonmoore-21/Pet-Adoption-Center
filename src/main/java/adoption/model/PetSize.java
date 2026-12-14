@@ -1,7 +1,7 @@
 package adoption.model;
 
 // ==========================================
-// Eithan Shay's Part - Shared preference enum
+// Shared preference enum
 // ==========================================
 
 // ANY lets an adopter accept pets of every size.

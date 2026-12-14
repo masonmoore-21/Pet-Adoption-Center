@@ -1,8 +1,6 @@
 package adoption;
 
 // ==========================================
-// Eithan Shay's Part
-// Member 3 - System Development
 // Pet Adoption Management System
 // ==========================================
 

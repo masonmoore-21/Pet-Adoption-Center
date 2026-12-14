@@ -1,7 +1,7 @@
 package adoption.exceptions;
 
 // ==========================================
-// Eithan Shay's Part - Custom validation exception
+// Custom validation exception
 // ==========================================
 
 // This exception represents invalid information entered by a user.

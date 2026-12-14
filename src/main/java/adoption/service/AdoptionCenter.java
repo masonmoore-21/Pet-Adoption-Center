@@ -1,8 +1,7 @@
 package adoption.service;
 
 // ==========================================
-// Eithan Shay's Part
-// Member 3 - Adoption Center System
+// Adoption Center System
 // ==========================================
 
 import adoption.exceptions.InvalidInputException;
