@@ -1,27 +1,21 @@
-# Pet Adoption Center
+# Pet Adoption Management System — Eithan Shay's Part
 
-## Project Overview
-This project is a Pet Adoption Center system made with Java. It organizes pets and people who want to adopt them.
+This project contains a working Java 17 implementation of the **System** portion:
+- `AdoptionCenter`: stores and manages pets and adopters.
+- `PetSearch`: filters available pets.
+- `PetMatcher`: compares pet traits with adopter preferences.
+- `InputHelper`: validates and sanitizes console input.
+- `Main`: interactive menu.
+- JUnit tests for core system behavior.
 
-## Features
-- Keeps adopter information.
-- Keeps adopter preferences.
-- Checks for email addresses.
-- Checks for phone numbers.
-- Checks for invalid information.
+## Open in IntelliJ IDEA
+1. Extract this ZIP.
+2. In IntelliJ, choose **File → Open** and select the extracted `EithanShay_System` folder.
+3. Allow IntelliJ to load the Maven project.
+4. Run `adoption.Main`.
 
-## Classes
-- **Person:** Keeps a persons name, age, email, and phone number.
-- **Adopter:** Keeps adopter information and pet preferences.
-- **PetSize:** Lists pet size preferences.
-- **EnergyLevel:** Lists pet energy level preferences.
-- **InputValidator:** Checks for valid email addresses and phone numbers.
-- **InvalidInputException:** Checks for any invalid information.
+## Important group-integration note
+To make this section compile independently, this starter includes simple `Pet`, `Dog`, `Cat`, `Adopter`, and enum model classes under `adoption.model`. Your teammates may already be creating those classes. Before merging, compare their field names and method signatures and combine the model classes rather than keeping duplicate versions. The system classes are designed to use the public methods shown in those model classes.
 
-## How to Run
-1. Open the project in IntelliJ IDEA.
-2. Open the `AdopterTest` class.
-3. Run it.
-
-## Testing
-The adopter tests check that valid information is accepted and invalid email addresses are rejected.
+## Tests
+Run `mvn test` in IntelliJ's Maven panel or terminal.
