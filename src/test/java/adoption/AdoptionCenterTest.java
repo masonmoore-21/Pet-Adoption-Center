@@ -1,4 +1,4 @@
-package adoption.service;
+package adoption;
 
 // ==========================================
 // Eithan Shay's Part - System tests
@@ -6,6 +6,9 @@ package adoption.service;
 
 import adoption.exceptions.InvalidInputException;
 import adoption.model.*;
+import adoption.service.AdoptionCenter;
+import adoption.service.PetSearch;
+import adoption.service.PetMatcher;
 import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
 import java.util.List;
